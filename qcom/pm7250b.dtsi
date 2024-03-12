@@ -351,7 +351,6 @@
 		polling-delay-passive = <100>;
 		polling-delay = <0>;
 		thermal-governor = "step_wise";
-		thermal-sensors = <&bcl_soc>;
 
 		trips {
 			thermal-engine-trip {
