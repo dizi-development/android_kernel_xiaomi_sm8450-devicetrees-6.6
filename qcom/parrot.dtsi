@@ -2084,7 +2084,7 @@
 		qcom,label = <0x11>;
 	};
 
-	gh-secure-vm-loader@0 {
+	trust_ui_vm_loader: gh-secure-vm-loader@0 {
 		compatible = "qcom,gh-secure-vm-loader";
 		qcom,pas-id = <28>;
 		qcom,vmid = <45>;
