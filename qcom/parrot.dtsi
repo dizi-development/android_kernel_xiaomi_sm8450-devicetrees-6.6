@@ -2805,3 +2805,5 @@
 #include "parrot-thermal.dtsi"
 #include "msm-rdbg.dtsi"
 
+
+#include "display/display/parrot-sde.dtsi"

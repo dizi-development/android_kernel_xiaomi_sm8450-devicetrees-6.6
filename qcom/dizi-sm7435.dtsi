@@ -19,11 +19,6 @@
 		console-size = <0x80000>;
 		pmsg-size = <0x100000>;
 	};
-
-	splash_memory: splash_region {
-		reg = <0x0 0xb8000000 0x0 0x02b00000>;
-		label = "cont_splash_region";
-	};
 };
 
 &soc {
@@ -80,7 +75,9 @@
 
 	dwc3@a600000 {
 		usb-role-switch;
+		usb-phy = <&usb2_phy0>, <&usb_nop_phy>;
 		dr_mode = "otg";
+		maximum-speed = "high-speed";
 	};
 
 	port {
@@ -106,6 +103,11 @@
 			0xcb 0x70
 			0x1e 0x74
 			0x03 0x78>;
+};
+
+/* The port is USB 2.0 only */
+&usb_qmp_dp_phy {
+	status = "disabled";
 };
 
 &sdhc_1 {
