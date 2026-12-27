@@ -205,6 +205,10 @@
 		panel-primary = <&dsi_n83_35_02_0a_wqxga_video_cphy
 				 &dsi_n83_42_02_0b_wqxga_video_cphy>;
 	};
+
+	/* The bootloader needs this node to boot the kernel */
+	xiaomi_touch {
+	};
 };
 
 &qupv3_se9_spi {
