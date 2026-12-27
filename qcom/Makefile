@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
 
-ifeq ($(CONFIG_ARCH_WAIPIO), y)
+ifneq ($(filter y, $(CONFIG_ARCH_PARROT) $(CONFIG_ARCH_WAIPIO)),)
 DTC_INCLUDE += \
 	$(srctree)/../sm8450-modules/qcom/opensource/audio-kernel/include \
 	$(srctree)/../sm8450-modules/qcom/opensource/camera-kernel \
@@ -216,43 +216,12 @@ pineapple-dtb-$(CONFIG_ARCH_PINEAPPLE) += \
 pineapple-overlays-dtb-$(CONFIG_ARCH_PINEAPPLE) += $(PINEAPPLE_BOARDS) $(NOAPQ_PINEAPPLE_BOARDS) $(PINEAPPLE_BASE_DTB) $(PINEAPPLE_APQ_BASE_DTB)
 dtb-y += $(pineapple-dtb-y)
 
-PARROT_BASE_DTB += parrot.dtb parrotp.dtb parrot-sg.dtb parrotp-sg.dtb parrot-lite.dtb
-PARROT_4GB_BASE_DTB += parrot-4gb.dtb
-
-PARROT_BOARDS += \
-		 parrot-rumi-overlay.dtbo \
-		 parrot-atp-overlay.dtbo \
-		 parrot-idp-overlay.dtbo \
-		 parrot-idp-wcn3990-overlay.dtbo \
-		 parrot-idp-wcn3990-amoled-rcm-overlay.dtbo \
-		 parrot-idp-wcn6750-amoled-rcm-overlay.dtbo \
-		 parrot-idp-wcn6750-amoled-overlay.dtbo \
-		 parrot-idp-nopmi-overlay.dtbo \
-		 parrot-idp-pm8350b-overlay.dtbo \
-		 parrot-qrd-overlay.dtbo \
-		 parrot-qrd-wcn6750-overlay.dtbo \
-		 parrot-qrd-nopmi-overlay.dtbo   \
-		 parrot-qrd-pm8350b-overlay.dtbo \
-		 parrot-idp-wcn6755-overlay.dtbo \
-		 parrot-idp-wcn6755-amoled-rcm-overlay.dtbo \
-		 parrot-qrd-wcn6755-overlay.dtbo \
-		 parrot-idp-wcn6755-pm8350b-overlay.dtbo \
-		 parrot-idp-wcn6755-nopmi-overlay.dtbo
-
-PARROT_4GB_BOARDS += \
-		 parrot-idp-4gb-overlay.dtbo \
-		 parrot-idp-wcn3990-4gb-overlay.dtbo \
-		 parrot-idp-wcn3990-amoled-rcm-4gb-overlay.dtbo \
-		 parrot-idp-wcn6750-amoled-rcm-4gb-overlay.dtbo \
-		 parrot-idp-wcn6750-amoled-4gb-overlay.dtbo \
-		 parrot-qrd-4gb-overlay.dtbo \
-		 parrot-qrd-wcn6750-4gb-overlay.dtbo \
-
+PARROT_BASE_DTB += parrotp.dtb
+PARROT_BOARDS += dizi-sm7435-overlay.dtbo
 
 parrot-dtb-$(CONFIG_ARCH_PARROT) += \
-	$(call add-overlays, $(PARROT_BOARDS),$(PARROT_BASE_DTB)) \
-	$(call add-overlays, $(PARROT_4GB_BOARDS),$(PARROT_4GB_BASE_DTB))
-parrot-overlays-dtb-$(CONFIG_ARCH_PARROT) += $(PARROT_BOARDS) $(PARROT_BASE_DTB) $(PARROT_4GB_BOARDS) $(PARROT_4GB_BASE_DTB)
+	$(call add-overlays, $(PARROT_BOARDS),$(PARROT_BASE_DTB))
+parrot-overlays-dtb-$(CONFIG_ARCH_PARROT) += $(PARROT_BOARDS) $(PARROT_BASE_DTB)
 dtb-y += $(parrot-dtb-y)
 
 RAVELIN_BASE_DTB += ravelin.dtb ravelinp.dtb ravelin-sg.dtb ravelinp-sg.dtb montague.dtb montaguep.dtb montague-qmb.dtb montague-cqm-fp1.dtb montague-cqm-fp2.dtb montague-cqm-fp3.dtb montague-cqs-fp1.dtb montague-cqs-fp2.dtb montague-cqs-fp3.dtb
@@ -469,7 +438,7 @@ endif
 
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
-ifneq ($(CONFIG_ARCH_WAIPIO), y)
+ifeq ($(filter y, $(CONFIG_ARCH_PARROT) $(CONFIG_ARCH_WAIPIO)),)
 subdir-y        += audio bt camera data display dsp eSE graphics mm mmrm mm-sys nfc synx video wlan
 endif
 clean-files     := *.dtb *.dtbo
