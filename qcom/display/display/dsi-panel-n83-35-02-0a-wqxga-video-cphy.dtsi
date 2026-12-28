@@ -42,8 +42,6 @@
 		qcom,mdss-dsi-bl-min-level = <1>;
 		qcom,mdss-dsi-bl-max-level = <4095>;
 		qcom,mdss-brightness-max-level = <4095>;
-		mi,bl-scale-permille = <1507>;
-		mi,bl-scale-max = <3822>;
 
 		qcom,mdss-dsi-display-timings {
 			timing@0 {

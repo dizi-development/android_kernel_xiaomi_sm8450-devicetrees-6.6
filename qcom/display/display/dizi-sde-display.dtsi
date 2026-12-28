@@ -131,14 +131,14 @@
 
 &dsi_n83_35_02_0a_wqxga_video_cphy {
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_n83>;
-	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_wled";
+	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_external";
 	qcom,platform-reset-gpio = <&tlmm 98 0>;
 	qcom,platform-bklight-en-gpio = <&tlmm 57 0>;
 };
 
 &dsi_n83_42_02_0b_wqxga_video_cphy {
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_n83>;
-	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_wled";
+	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_external";
 	qcom,platform-reset-gpio = <&tlmm 98 0>;
 	qcom,platform-bklight-en-gpio = <&tlmm 57 0>;
 };
