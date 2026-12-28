@@ -124,3 +124,26 @@
 	};
 };
 */
+
+&qupv3_se1_i2c{
+        status = "ok";
+        sy7758@2e {
+			compatible = "sy,sy7758";
+			reg = <0x2e>;
+		};
+};
+&qupv3_se4_i2c{
+        status = "ok";
+        sy7758@2e {
+			compatible = "sy,sy7758";
+			reg = <0x2e>;
+        };
+        ocp2131@3e {
+			compatible = "qcom,ocp2131_bias";
+			reg = <0x3e>;
+			bias,lcm-enp-gpio = <&tlmm 105 0>;
+			bias,lcm-enn-gpio = <&tlmm 104 0>;
+			bias,lcm-iovdd-gpio = <&tlmm 6 0>;
+            bias,lcm-cs-gpio = <&tlmm 13 0>;
+        };
+};
