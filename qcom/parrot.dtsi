@@ -2803,3 +2803,11 @@
 #include "parrot-thermal.dtsi"
 #include "msm-rdbg.dtsi"
 
+#include "audio/waipio-audio.dtsi"
+#include "camera/parrot-camera.dtsi"
+#include "data/parrot-ipa.dtsi"
+#include "display/display/parrot-sde.dtsi"
+#include "dsp/parrot/parrot-dsp.dtsi"
+#include "graphics/gpu/parrot-gpu.dtsi"
+#include "graphics/gpu/parrot-gpu-pwrlevels.dtsi"
+#include "video/parrot-vidc.dtsi"
