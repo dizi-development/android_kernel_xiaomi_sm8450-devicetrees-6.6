@@ -11,6 +11,7 @@
 
 #include "dizi-sm7435.dtsi"
 
+#include "camera/dizi-camera-sensor-qrd.dtsi"
 #include "display/display/dizi-sde-display.dtsi"
 
 / {
