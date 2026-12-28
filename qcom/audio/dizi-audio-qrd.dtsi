@@ -1,0 +1,229 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include "parrot-audio-overlay.dtsi"
+
+&soc {
+	sia81xx_l_one: si_pa_L_ONE {
+		compatible = "si,sia81xx";
+		si,si_pa_type = "sia81x9";
+		si,si_pa_reset = <&tlmm 106 0>;
+		si,si_pa_disable_pin = <0>;
+		channel_num = <0>;
+		pinctrl-names = "si_pa_gpio";
+		pinctrl-0 = <&sia81xx_gpio_l_one>;
+	};
+
+	sia81xx_l_two: si_pa_L_TWO {
+		compatible = "si,sia81xx";
+		si,si_pa_type = "sia81x9";
+		si,si_pa_reset = <&tlmm 103 0>;
+		si,si_pa_disable_pin = <0>;
+		channel_num = <1>;
+		pinctrl-names = "si_pa_gpio";
+		pinctrl-0 = <&sia81xx_gpio_l_two>;
+	};
+
+	sia81xx_r_one: si_pa_R_ONE {
+		compatible = "si,sia81xx";
+		si,si_pa_type = "sia81x9";
+		si,si_pa_reset = <&tlmm 89 0>;
+		si,si_pa_disable_pin = <0>;
+		channel_num = <2>;
+		pinctrl-names = "si_pa_gpio";
+		pinctrl-0 = <&sia81xx_gpio_r_one>;
+	};
+
+	sia81xx_r_two: si_pa_R_TWO {
+		compatible = "si,sia81xx";
+		si,si_pa_type = "sia81x9";
+		si,si_pa_reset = <&tlmm 88 0>;
+		si,si_pa_disable_pin = <0>;
+		channel_num = <3>;
+		pinctrl-names = "si_pa_gpio";
+		pinctrl-0 = <&sia81xx_gpio_r_two>;
+	};
+};
+
+&tlmm {
+	sia81xx_gpio_l_one: sia81xx_gpio_L_ONE {
+		mux {
+			pins = "gpio106";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio106";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+
+	sia81xx_gpio_l_two: sia81xx_gpio_L_TWO {
+		mux {
+			pins = "gpio103";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio103";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+
+	sia81xx_gpio_r_one: sia81xx_gpio_R_ONE {
+		mux {
+			pins = "gpio89";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio89";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+
+	sia81xx_gpio_r_two: sia81xx_gpio_R_TWO {
+		mux {
+			pins = "gpio88";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio88";
+			drive-strength = <6>;
+			bias-disable;
+		};
+	};
+};
+
+&qupv3_se0_i2c {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "ok";
+
+	sipa_i2c_R@one {
+		compatible = "si,sia81xx-i2c";
+		reg = <0x28>;
+		si,sipa-dev = <&sia81xx_r_one>;
+	};
+
+	sipa_i2c_R@two {
+		compatible = "si,sia81xx-i2c";
+		reg = <0x29>;
+		si,sipa-dev = <&sia81xx_r_two>;
+	};
+};
+
+&qupv3_se6_i2c {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	qcom,clk-freq-out = <1000000>;
+	status = "ok";
+
+	sipa_i2c_L@one {
+		compatible = "si,sia81xx-i2c";
+		reg = <0x28>;
+		si,sipa-dev = <&sia81xx_l_one>;
+	};
+
+	sipa_i2c_L@two {
+		compatible = "si,sia81xx-i2c";
+		reg = <0x29>;
+		si,sipa-dev = <&sia81xx_l_two>;
+	};
+};
+
+&lpass_cdc {
+	qcom,num-macros = <3>;
+};
+
+&wsa_macro {
+	status = "disabled";
+};
+
+&wsa_spkr_en1 {
+	status = "disabled";
+};
+
+&wsa_spkr_en2 {
+	status = "disabled";
+};
+
+&wcd938x_tx_slave {
+	status = "disabled";
+};
+
+&wcd938x_rx_slave {
+	status = "disabled";
+};
+
+&wcd938x_codec {
+	status = "disabled";
+};
+
+&wcd937x_tx_slave {
+	status = "okay";
+};
+
+&wcd937x_rx_slave {
+	status = "okay";
+};
+
+&wcd937x_codec {
+	status = "okay";
+	qcom,cdc-micbias1-mv = <2700>;
+	qcom,cdc-micbias2-mv = <2700>;
+	qcom,cdc-micbias3-mv = <2700>;
+};
+
+&waipio_snd {
+	qcom,model = "parrot-qrd-snd-card";
+	qcom,sku-model = "parrot-qrd-sku1-snd-card";
+	nvmem-cells = <&adsp_variant>;
+	nvmem-cell-names = "adsp_variant";
+	qcom,mi2s-audio-intf = <1>;
+	qcom,auxpcm-audio-intf = <1>;
+	qcom,wcn-bt = <0>;
+	qcom,wsa-max-devs = <0>;
+	qcom,msm-mbhc-usbc-audio-supported = <0>;
+	qcom,msm-mbhc-hphl-swh = <1>;
+	qcom,msm-mbhc-gnd-swh = <1>;
+	si,sia81xx-max-num = <4>;
+	si,sia81xx-aux-devs = <&sia81xx_l_one &sia81xx_l_two
+				&sia81xx_r_one &sia81xx_r_two>;
+	si,sia81xx-aux-devs-prefix = "SpkrLeft_One", "SpkrLeft_Two",
+				"SpkrRight_One", "SpkrRight_Two";
+	asoc-codec = <&stub_codec>, <&lpass_cdc>, <&wcd937x_codec>;
+	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc", "wcd937x_codec";
+	fsa4480-i2c-handle = <&fsa4480>;
+	qcom,audio-routing =
+		"AMIC1", "Analog Mic1",
+		"AMIC1", "MIC BIAS1",
+		"AMIC2", "Analog Mic2",
+		"AMIC2", "MIC BIAS2",
+		"AMIC3", "Analog Mic3",
+		"AMIC3", "MIC BIAS3",
+		"TX DMIC0", "Digital Mic0",
+		"TX DMIC0", "MIC BIAS3",
+		"TX DMIC1", "Digital Mic1",
+		"TX DMIC1", "MIC BIAS3",
+		"TX DMIC2", "Digital Mic2",
+		"TX DMIC2", "MIC BIAS1",
+		"TX DMIC3", "Digital Mic3",
+		"TX DMIC3", "MIC BIAS1",
+		"IN1_HPHL", "HPHL_OUT",
+		"IN2_HPHR", "HPHR_OUT",
+		"IN3_AUX", "AUX_OUT",
+		"RX_TX DEC0_INP", "TX DEC0 MUX",
+		"RX_TX DEC1_INP", "TX DEC1 MUX",
+		"RX_TX DEC2_INP", "TX DEC2 MUX",
+		"RX_TX DEC3_INP", "TX DEC3 MUX",
+		"TX SWR_INPUT", "WCD_TX_OUTPUT",
+		"VA SWR_INPUT", "VA_SWR_CLK",
+		"VA SWR_INPUT", "WCD_TX_OUTPUT",
+		"VA_AIF1 CAP", "VA_SWR_CLK",
+		"VA_AIF2 CAP", "VA_SWR_CLK",
+		"VA_AIF3 CAP", "VA_SWR_CLK";
+};
