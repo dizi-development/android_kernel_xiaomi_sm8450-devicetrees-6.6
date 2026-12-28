@@ -26,6 +26,8 @@
 #include "dsi-panel-vtdr6130-dsc-fhd-plus-120hz-video.dtsi"
 #include "dsi-panel-ft8726-dsc-fhd-plus-video.dtsi"
 #include "dsi-panel-vtdr6130-dsc-fhd-plus-90hz-video.dtsi"
+#include "dsi-panel-n83-35-02-0a-wqxga-video-cphy.dtsi"
+#include "dsi-panel-n83-42-02-0b-wqxga-video-cphy.dtsi"
 #include "parrot-sde-display-pinctrl.dtsi"
 
 &soc {
@@ -143,9 +145,55 @@
 		qcom,mdp = <&mdss_mdp>;
 		qcom,demura-panel-id = <0x0122e700 0x000000b0>;
 	};
+
+	thermal_screen: thermal-screen {
+		panel = <&dsi_n83_35_02_0a_wqxga_video_cphy &dsi_n83_42_02_0b_wqxga_video_cphy>;
+	};
+
 };
 
 /* PHY TIMINGS REVISION YL with reduced margins*/
+
+&dsi_n83_35_02_0a_wqxga_video_cphy{
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	mi,esd-err-irq-gpio = <&tlmm 7 0x2004>; /* trig-flags: high-0x0004 rasing-0x0001*/
+        mi,esd-err-irq-gpio-second = <&tlmm 55 0x2004>; /* trig-flags: high-0x0004 rasing-0x0001*/
+	//qcom,esd-check-enabled;
+	qcom,mdss-dsi-panel-status-check-mode = "reg_read";
+	qcom,mdss-dsi-panel-status-command = [06 01 00 01 00 00 01 0a];
+	qcom,mdss-dsi-panel-status-command-state = "dsi_lp_mode";
+	qcom,mdss-dsi-panel-status-value = <0x9c>;
+	qcom,mdss-dsi-panel-status-read-length = <1>;
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,mdss-dsi-panel-phy-timings = [00 00 00 00 22 20 07
+				19 07 02 04 00 00 00];
+			qcom,display-topology = <1 1 1>;
+			qcom,default-topology-index = <0>;
+		};
+	};
+};
+
+&dsi_n83_42_02_0b_wqxga_video_cphy{
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	mi,esd-err-irq-gpio = <&tlmm 7 0x2004>; /* trig-flags: high-0x0004 rasing-0x0001*/
+        mi,esd-err-irq-gpio-second = <&tlmm 55 0x2004>; /* trig-flags: high-0x0004 rasing-0x0001*/
+	//qcom,esd-check-enabled;
+	qcom,mdss-dsi-panel-status-check-mode = "reg_read";
+	qcom,mdss-dsi-panel-status-command = [06 01 00 01 00 00 01 0a];
+	qcom,mdss-dsi-panel-status-command-state = "dsi_lp_mode";
+	qcom,mdss-dsi-panel-status-value = <0x9c>;
+	qcom,mdss-dsi-panel-status-read-length = <1>;
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,mdss-dsi-panel-phy-timings = [00 00 00 00 22 20 07
+				19 07 02 04 00 00 00];
+			qcom,display-topology = <1 1 1>;
+			qcom,default-topology-index = <0>;
+		};
+	};
+};
+
 &dsi_r66451_amoled_video_cphy {
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 
@@ -891,4 +939,8 @@
 			qcom,default-topology-index = <0>;
 		};
 	};
+};
+
+&mdss_dsi_phy0 {
+	qcom,dsi-pll-ssc-disable;
 };
