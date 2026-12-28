@@ -7,6 +7,9 @@
 #include "parrot-thermal-overlay.dtsi"
 #include "parrot-pm7250b.dtsi"
 
+#include "bt/parrot-wcn6750-bt.dtsi"
+#include "wlan/parrot-wcn6750.dtsi"
+
 &reserved_memory {
 	#address-cells = <2>;
 	#size-cells = <2>;
@@ -52,7 +55,7 @@
 	qcom,gpios-reserved = <2 3>;
 };
 
-/* No PM8010 on this board */
+/* No PM8010 or FM radio on this board */
 &qupv3_se2_i2c {
 	status = "disabled";
 };
