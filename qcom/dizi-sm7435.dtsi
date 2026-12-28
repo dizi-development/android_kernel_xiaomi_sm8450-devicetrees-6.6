@@ -25,6 +25,11 @@
 };
 
 &soc {
+	auth_battery {
+		compatible = "lc,auth-battery";
+		status = "ok";
+	};
+
 	mtdoops_pmsg@0x80D00000 {
 		compatible = "mtdoops_pmsg";
 		reg = <0x80d00000 0x200000>;
