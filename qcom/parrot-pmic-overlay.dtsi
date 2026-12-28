@@ -83,6 +83,14 @@
 	/delete-node/ pmr735b_vref_1p25;
 	/delete-node/ pmr735b_die_temp;
 
+	pmk8350_xo_therm {
+		reg = <PMK8350_ADC7_AMUX_THM1_100K_PU>;
+		label = "pmk8350_xo_therm";
+		qcom,ratiometric;
+		qcom,hw-settle-time = <200>;
+		qcom,pre-scaling = <1 1>;
+	};
+
 	/* PM6450 Channel nodes */
 	pm6450_ref_gnd {
 		reg = <PM6450_ADC7_REF_GND>;
