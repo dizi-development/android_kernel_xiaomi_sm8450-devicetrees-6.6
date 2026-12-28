@@ -23,11 +23,11 @@
 		};
 	};
 
-	mtdoops_pmsg@0xa7000000 {
+	mtdoops_pmsg@0x80D00000 {
 		compatible = "mtdoops_pmsg";
-		reg = <0xa7000000 0x400000>;
-		console-size = <0x200000>;
-		pmsg-size = <0x200000>;
+		reg = <0x80d00000 0x200000>;
+		console-size = <0x80000>;
+		pmsg-size = <0x100000>;
 	};
 };
 
@@ -151,10 +151,11 @@
 	#size-cells = <2>;
 	ranges;
 
-	ramoops@0xa7000000 {
+	ramoops@80D00000 {
 		compatible = "ramoops";
-		reg = <0x0 0xa7000000 0x0 0x400000>;
-		console-size = <0x200000>;
-		pmsg-size = <0x200000>;
+		reg = <0x0 0x80d00000 0x0 0x200000>;
+		record-size = <0x40000>;
+		console-size = <0x80000>;
+		pmsg-size = <0x100000>;
 	};
 };
