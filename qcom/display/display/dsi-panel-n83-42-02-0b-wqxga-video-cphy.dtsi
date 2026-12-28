@@ -273,6 +273,7 @@
 				qcom,mdss-dsc-bit-per-component = <10>;
 				qcom,mdss-dsc-bit-per-pixel = <8>;
 				qcom,mdss-dsc-block-prediction-enable;
+				mi,dsc-rgb888-pclk;
 			};
 		};
 	};
