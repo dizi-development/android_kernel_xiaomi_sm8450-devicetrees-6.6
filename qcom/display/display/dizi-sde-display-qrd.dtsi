@@ -11,6 +11,7 @@
 	qcom,platform-bklight-en-gpio = <&tlmm 57 0>;
 	mi,dfps-vfp = <90 26>, <50 2232>, <48 2439>, <30 5542>;
 	mi,dfps-hporch = <90 124 124>, <50 124 124>, <48 124 124>, <30 124 124>;
+	mi,gesture-power;
 };
 
 &dsi_n83_42_02_0b_wqxga_video_cphy {
@@ -23,6 +24,7 @@
 	qcom,platform-bklight-en-gpio = <&tlmm 57 0>;
 	mi,dfps-vfp = <90 26>, <50 2232>, <48 2439>, <30 5542>;
 	mi,dfps-hporch = <90 124 124>, <50 124 124>, <48 124 124>, <30 124 124>;
+	mi,gesture-power;
 };
 
 &dsi_vtdr6130_amoled_cmd {
