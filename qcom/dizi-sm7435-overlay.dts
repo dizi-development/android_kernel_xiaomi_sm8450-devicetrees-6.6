@@ -13,7 +13,6 @@
 
 #include "audio/dizi-audio-qrd.dtsi"
 #include "camera/dizi-camera-sensor-qrd.dtsi"
-#include "display/display/dizi-sde-display.dtsi"
 
 / {
 	model = "Dizi based on Qualcomm Technologies, Inc. SM7435P";
