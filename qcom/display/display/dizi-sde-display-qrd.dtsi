@@ -125,6 +125,14 @@
 };
 */
 
+&sde_dp {
+	status = "disabled";
+};
+
+&mdss_mdp {
+	connectors = <&sde_dsi &smmu_sde_unsec &smmu_sde_sec &sde_wb &sde_rscc>;
+};
+
 &soc {
 	xiaomi-touch {
 		panel-primary = <&dsi_n83_35_02_0a_wqxga_video_cphy
