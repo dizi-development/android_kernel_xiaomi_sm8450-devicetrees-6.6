@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
-#include "parrot-audio-overlay.dtsi"
+#include "parrot-audio-qrd.dtsi"
 
 &soc {
 	sia81xx_l_one: si_pa_L_ONE {
@@ -179,10 +179,6 @@
 };
 
 &waipio_snd {
-	qcom,model = "parrot-qrd-snd-card";
-	qcom,sku-model = "parrot-qrd-sku1-snd-card";
-	nvmem-cells = <&adsp_variant>;
-	nvmem-cell-names = "adsp_variant";
 	qcom,mi2s-audio-intf = <1>;
 	qcom,auxpcm-audio-intf = <1>;
 	qcom,wcn-bt = <0>;
