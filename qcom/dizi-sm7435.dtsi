@@ -241,6 +241,8 @@
 };
 
 &battery_charger {
+	compatible = "xiaomi,dizi-battery-charger";
+
 	qcom,thermal-mitigation = <5400000 5000000 4500000 4000000 3700000
 				3500000 3000000 2800000 2500000 2200000
 				1500000 1000000 800000 600000 500000>;
