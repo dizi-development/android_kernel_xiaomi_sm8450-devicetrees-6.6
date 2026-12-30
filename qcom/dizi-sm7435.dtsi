@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include "xiaomi-sm7435-common.dtsi"
+#include "parrot-qrd-pm7250b.dtsi"
+
+&soc {
+	/* The trustedvm image is not shipped on this device */
+	gh-secure-vm-loader@0 {
+		status = "disabled";
+	};
+};
+
+&tlmm {
+	qcom,gpios-reserved = <2 3>;
+};
+
+/* No PM8010 or FM radio on this board */
+&qupv3_se2_i2c {
+	status = "disabled";
+};
+
+/* There is no modem on this board */
+&modem_pas {
+	status = "disabled";
+};
+
+&ipa_hw {
+	status = "disabled";
+};
+
+&usb0 {
+	dwc3@a600000 {
+		usb-phy = <&usb2_phy0>, <&usb_nop_phy>;
+		maximum-speed = "high-speed";
+	};
+};
+
+&usb2_phy0 {
+	qcom,param-override-seq = <
+			0x85 0x6c
+			0xcb 0x70
+			0x1e 0x74
+			0x03 0x78>;
+};
+
+/* The port is USB 2.0 only */
+&usb_qmp_dp_phy {
+	status = "disabled";
+};
+
+&sdhc_2 {
+	cd-gpios = <&tlmm 107 GPIO_ACTIVE_HIGH>;
+};
+
+&ufshc_mem {
+	rpm-level = <3>;
+	spm-level = <3>;
+
+	limit-tx-hs-gear = <3>;
+	limit-rx-hs-gear = <3>;
+	limit-phy-submode = <0>;
+
+	boot_device_type = <0x0>;
+	non-removable;
+};
