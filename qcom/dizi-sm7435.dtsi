@@ -236,6 +236,16 @@
 	};
 };
 
+&battery_charger {
+	compatible = "xiaomi,dizi-battery-charger";
+
+	qcom,thermal-mitigation = <5400000 5000000 4500000 4000000 3700000
+				3500000 3000000 2800000 2500000 2200000
+				1500000 1000000 800000 600000 500000>;
+	qcom,display-panels = <&dsi_n83_35_02_0a_wqxga_video_cphy
+				&dsi_n83_42_02_0b_wqxga_video_cphy>;
+};
+
 &usb0 {
 	dwc3@a600000 {
 		usb-phy = <&usb2_phy0>, <&usb_nop_phy>;
