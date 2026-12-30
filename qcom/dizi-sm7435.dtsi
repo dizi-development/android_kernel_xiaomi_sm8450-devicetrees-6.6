@@ -3,6 +3,9 @@
 #include "xiaomi-sm7435-common.dtsi"
 #include "parrot-qrd-pm7250b.dtsi"
 
+#include "bt/parrot-wcn6750-bt.dtsi"
+#include "wlan/parrot-wcn6750.dtsi"
+
 &soc {
 	/* The trustedvm image is not shipped on this device */
 	gh-secure-vm-loader@0 {
@@ -26,6 +29,10 @@
 
 &ipa_hw {
 	status = "disabled";
+};
+
+&icnss2 {
+	use-nv-mac;
 };
 
 &usb0 {
