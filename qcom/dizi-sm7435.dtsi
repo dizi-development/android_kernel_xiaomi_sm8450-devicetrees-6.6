@@ -58,6 +58,14 @@
 	status = "disabled";
 };
 
+&pm6150l_flash0 {
+	qcom,ires-ua = <5000>;
+};
+
+&pm6150l_torch0 {
+	qcom,ires-ua = <10000>;
+};
+
 &pm6150l_vadc {
 	pinctrl-0 = <&ufs_therm_default &wide_rfc_therm_default &lcd_therm_default>;
 
