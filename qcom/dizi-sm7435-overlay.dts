@@ -11,6 +11,7 @@
 
 #include "dizi-sm7435.dtsi"
 
+#include "audio/dizi-audio-qrd.dtsi"
 #include "display/display/dizi-sde-display-qrd.dtsi"
 
 / {
