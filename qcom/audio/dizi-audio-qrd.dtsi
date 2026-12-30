@@ -6,6 +6,7 @@
 	sia81xx_l_one: si_pa_L_ONE {
 		compatible = "si,sia81xx";
 		si,si_pa_type = "sia81x9";
+		en_compatible_type_func = <1>;
 		si,si_pa_reset = <&tlmm 106 0>;
 		si,si_pa_disable_pin = <0>;
 		channel_num = <0>;
@@ -16,6 +17,7 @@
 	sia81xx_l_two: si_pa_L_TWO {
 		compatible = "si,sia81xx";
 		si,si_pa_type = "sia81x9";
+		en_compatible_type_func = <1>;
 		si,si_pa_reset = <&tlmm 103 0>;
 		si,si_pa_disable_pin = <0>;
 		channel_num = <1>;
@@ -26,6 +28,7 @@
 	sia81xx_r_one: si_pa_R_ONE {
 		compatible = "si,sia81xx";
 		si,si_pa_type = "sia81x9";
+		en_compatible_type_func = <1>;
 		si,si_pa_reset = <&tlmm 89 0>;
 		si,si_pa_disable_pin = <0>;
 		channel_num = <2>;
@@ -36,6 +39,7 @@
 	sia81xx_r_two: si_pa_R_TWO {
 		compatible = "si,sia81xx";
 		si,si_pa_type = "sia81x9";
+		en_compatible_type_func = <1>;
 		si,si_pa_reset = <&tlmm 88 0>;
 		si,si_pa_disable_pin = <0>;
 		channel_num = <3>;
