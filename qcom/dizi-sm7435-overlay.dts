@@ -11,6 +11,8 @@
 
 #include "dizi-sm7435.dtsi"
 
+#include "display/display/dizi-sde-display-qrd.dtsi"
+
 / {
 	model = "Dizi based on Qualcomm Technologies, Inc. SM7435P";
 	compatible = "qcom,parrot-qrd", "qcom,parrot", "qcom,qrd";
