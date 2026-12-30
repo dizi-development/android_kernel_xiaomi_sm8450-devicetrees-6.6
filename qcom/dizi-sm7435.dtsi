@@ -12,6 +12,29 @@
 		status = "disabled";
 	};
 
+	qcom,smp2p-adsp {
+		hall_lid_smp2p_in: qcom,hall-in-lid {
+			qcom,entry-name = "mi_hall_lid";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+	};
+
+	xiaomi_hall {
+		compatible = "xiaomi-hall";
+		status = "ok";
+
+		lid_hall {
+			label = "lid_hall";
+			gpios = <&tlmm 65 GPIO_ACTIVE_LOW>;
+			linux,input-type = <EV_SW>;
+			linux,code = <SW_LID>;
+			interrupts-extended = <&hall_lid_smp2p_in 0 0>,
+					<&hall_lid_smp2p_in 1 0>;
+			interrupt-names = "open_irq", "close_irq";
+		};
+	};
+
 	thermal-message {
 		board-sensor = "VIRTUAL-SENSOR";
 	};
