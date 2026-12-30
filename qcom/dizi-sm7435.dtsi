@@ -63,3 +63,35 @@
 	boot_device_type = <0x0>;
 	non-removable;
 };
+
+/* The firmware uses its own memory map */
+&reserved_memory {
+	trust_ui_vm_region@e0b00000 {
+		no-map;
+		reg = <0x0 0xe0b00000 0x0 0x100000>;
+	};
+};
+
+&adsp_mem {
+	reg = <0x0 0x9a200000 0x0 0x2900000>;
+};
+
+&hyp_mem {
+	reg = <0x0 0x80000000 0x0 0x600000>;
+};
+
+&hyp_mem1 {
+	status = "disabled";
+};
+
+&mpss_mem {
+	reg = <0x0 0x8bc00000 0x0 0x2c00000>;
+};
+
+&pvm_fw_mem {
+	status = "disabled";
+};
+
+&trust_ui_vm_mem {
+	status = "disabled";
+};
